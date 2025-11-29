@@ -1,0 +1,6 @@
+@FoodiePlatform.TrackingService_HostAddress = http://localhost:5019
+
+GET {{FoodiePlatform.TrackingService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

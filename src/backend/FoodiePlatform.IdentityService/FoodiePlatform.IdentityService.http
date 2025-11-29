@@ -1,0 +1,6 @@
+@FoodiePlatform.IdentityService_HostAddress = http://localhost:5297
+
+GET {{FoodiePlatform.IdentityService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

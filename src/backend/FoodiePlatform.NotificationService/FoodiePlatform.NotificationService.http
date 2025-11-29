@@ -1,0 +1,6 @@
+@FoodiePlatform.NotificationService_HostAddress = http://localhost:5206
+
+GET {{FoodiePlatform.NotificationService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
