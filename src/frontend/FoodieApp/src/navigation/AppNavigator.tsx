@@ -12,6 +12,7 @@ import RestaurantListScreen from '../screens/customer/RestaurantListScreen';
 import RestaurantDetailScreen from '../screens/customer/RestaurantDetailScreen';
 import CartScreen from '../screens/customer/CartScreen';
 import OrderTrackingScreen from '../screens/customer/OrderTrackingScreen';
+import RealTimeTrackingScreen from '../screens/customer/RealTimeTrackingScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 
 const Stack = createNativeStackNavigator();
@@ -45,6 +46,7 @@ const AppNavigator = () => {
           <Stack.Screen name="MainTabs" component={CustomerTabs} />
           <Stack.Screen name="RestaurantDetail" component={RestaurantDetailScreen} />
           <Stack.Screen name="Cart" component={CartScreen} />
+          <Stack.Screen name="RealTimeTracking" component={RealTimeTrackingScreen} />
         </>
       )}
     </Stack.Navigator>

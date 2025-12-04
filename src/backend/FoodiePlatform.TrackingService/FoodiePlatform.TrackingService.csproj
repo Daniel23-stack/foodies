@@ -8,6 +8,14 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.11" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR" Version="1.1.0" />
+    <PackageReference Include="MongoDB.Driver" Version="2.28.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FoodiePlatform.Shared.Common\FoodiePlatform.Shared.Common.csproj" />
+    <ProjectReference Include="..\FoodiePlatform.Shared.Messaging\FoodiePlatform.Shared.Messaging.csproj" />
   </ItemGroup>
 
 </Project>

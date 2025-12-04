@@ -1,5 +1,6 @@
 import {createSlice, createAsyncThunk} from '@reduxjs/toolkit';
 import {restaurantService} from '../../services/api/restaurantService';
+import {MenuDocument} from '../../types';
 
 interface Restaurant {
   id: string;
@@ -14,14 +15,18 @@ interface Restaurant {
 interface RestaurantState {
   restaurants: Restaurant[];
   selectedRestaurant: Restaurant | null;
+  currentMenu: MenuDocument | null;
   isLoading: boolean;
+  isLoadingMenu: boolean;
   error: string | null;
 }
 
 const initialState: RestaurantState = {
   restaurants: [],
   selectedRestaurant: null,
+  currentMenu: null,
   isLoading: false,
+  isLoadingMenu: false,
   error: null,
 };
 
@@ -41,12 +46,21 @@ export const fetchRestaurantById = createAsyncThunk(
   },
 );
 
+export const fetchRestaurantMenu = createAsyncThunk(
+  'restaurants/fetchMenu',
+  async (restaurantId: string) => {
+    const response = await restaurantService.getRestaurantMenu(restaurantId);
+    return response.data;
+  },
+);
+
 const restaurantSlice = createSlice({
   name: 'restaurants',
   initialState,
   reducers: {
     clearSelectedRestaurant: state => {
       state.selectedRestaurant = null;
+      state.currentMenu = null;
     },
   },
   extraReducers: builder => {
@@ -65,6 +79,18 @@ const restaurantSlice = createSlice({
       })
       .addCase(fetchRestaurantById.fulfilled, (state, action) => {
         state.selectedRestaurant = action.payload;
+      })
+      .addCase(fetchRestaurantMenu.pending, state => {
+        state.isLoadingMenu = true;
+        state.error = null;
+      })
+      .addCase(fetchRestaurantMenu.fulfilled, (state, action) => {
+        state.isLoadingMenu = false;
+        state.currentMenu = action.payload;
+      })
+      .addCase(fetchRestaurantMenu.rejected, (state, action) => {
+        state.isLoadingMenu = false;
+        state.error = action.error.message || 'Failed to fetch menu';
       });
   },
 });
